@@ -5,6 +5,7 @@ module JavaFX2 {
 	requires java.sql;
 	requires org.slf4j;
 	requires org.mybatis;
+	requires org.kie.api;
 	
 	
 	opens com.tetra.application to javafx.graphics,javafx.fxml;
