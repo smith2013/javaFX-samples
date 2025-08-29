@@ -1,0 +1,155 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>JavaFX2</groupId>
+  <artifactId>JavaFX2</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <properties>
+   	<mybatis.version>3.5.19</mybatis.version>
+   	<org.openjfx.version>24.0.2</org.openjfx.version>
+   	<postgresql.version>42.7.7</postgresql.version>
+    <slf4j.version>2.0.17</slf4j.version>
+    <logback.version>1.5.18</logback.version>
+     <mockito.version>5.18.0</mockito.version>
+    <poi.version>5.3.0</poi.version>
+    <antlr4.version>4.13.2</antlr4.version>
+    <jupiter.api.version>5.13.3</jupiter.api.version>
+    <assertj.version>3.27.3</assertj.version>
+     <hicaricp.version>6.3.0</hicaricp.version> 
+     <org.json.version>20250517</org.json.version>
+     <testfx.version>4.0.18</testfx.version>
+  </properties>
+  <dependencies>
+	  <dependency>
+		    <groupId>org.mybatis</groupId>
+		    <artifactId>mybatis</artifactId>
+		    <version>${mybatis.version}</version>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/org.postgresql/postgresql -->
+		<dependency>
+		    <groupId>org.postgresql</groupId>
+		    <artifactId>postgresql</artifactId>
+		    <version>${postgresql.version}</version>
+		</dependency>
+			<dependency>
+	    <groupId>org.junit.jupiter</groupId>
+	    <artifactId>junit-jupiter-api</artifactId>
+	    <version>${jupiter.api.version}</version>
+	    <scope>test</scope>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.mockito/mockito-core -->
+	<dependency>
+	    <groupId>org.mockito</groupId>
+	    <artifactId>mockito-core</artifactId>
+	    <version>${mockito.version}</version>
+	    <scope>test</scope>
+	</dependency>
+	<dependency>
+        <groupId>org.mockito</groupId>
+        <artifactId>mockito-junit-jupiter</artifactId>
+        <version>${mockito.version}</version> <!-- must match mockito-core version -->
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+	    <groupId>org.hamcrest</groupId>
+	    <artifactId>hamcrest</artifactId>
+	    <version>2.2</version>
+	    <scope>test</scope>
+	</dependency>
+	<dependency>
+		    <groupId>org.assertj</groupId>
+		    <artifactId>assertj-core</artifactId>
+		    <version>${assertj.version}</version>
+		    <scope>test</scope>
+		</dependency>
+		
+		 <!-- https://mvnrepository.com/artifact/com.zaxxer/HikariCP -->
+	<dependency>
+	    <groupId>com.zaxxer</groupId>
+	    <artifactId>HikariCP</artifactId>
+	    <version>${hicaricp.version}</version>
+	</dependency>
+	
+	<!-- https://mvnrepository.com/artifact/ch.qos.logback/logback-classic -->
+	<dependency>
+	    <groupId>ch.qos.logback</groupId>
+	    <artifactId>logback-classic</artifactId>
+	    <version>${logback.version}</version>
+	    <!-- <scope>compile</scope> -->
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+	<dependency>
+	    <groupId>org.slf4j</groupId>
+	    <artifactId>slf4j-api</artifactId>
+	    <version>${slf4j.version}</version>
+	</dependency>
+	
+	<!-- https://mvnrepository.com/artifact/org.json/json -->
+	<dependency>
+	    <groupId>org.json</groupId>
+	    <artifactId>json</artifactId>
+	   <version>${org.json.version}</version>
+	</dependency>
+	
+	<dependency>
+	    <groupId>org.openjfx</groupId>
+	    <artifactId>javafx-controls</artifactId>
+	    <version>${org.openjfx.version}</version>
+	</dependency>
+	<dependency>
+	    <groupId>org.openjfx</groupId>
+	    <artifactId>javafx-fxml</artifactId>
+	    <version>${org.openjfx.version}</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.openjfx/javafx-web -->
+	<dependency>
+	    <groupId>org.openjfx</groupId>
+	    <artifactId>javafx-web</artifactId>
+	    <version>${org.openjfx.version}</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.openjfx/javafx-swing -->
+	<dependency>
+	    <groupId>org.openjfx</groupId>
+	    <artifactId>javafx-swing</artifactId>
+	    <version>${org.openjfx.version}</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.testfx/testfx-junit5 -->
+	<dependency>
+	    <groupId>org.testfx</groupId>
+	    <artifactId>testfx-junit5</artifactId>
+	    <version>4.0.18</version>
+	    <scope>test</scope>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.testfx/testfx-junit5 -->
+	<dependency>
+	    <groupId>org.testfx</groupId>
+	    <artifactId>testfx-core</artifactId>
+	    <version>4.0.18</version>
+	    <scope>test</scope>
+	</dependency>
+	</dependencies>
+  <build>
+    <resources>
+      <resource>
+        <directory>src/main/java</directory>
+        <excludes>
+          <exclude>**/*.java</exclude>
+        </excludes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>**/*.java</exclude>
+        </excludes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>24</release>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
