@@ -26,9 +26,9 @@ public class DataDrivenRuleTemplate {
 		DataProviderCompiler converter = new DataProviderCompiler();
 		
 		ClassLoader classLoader = DataDrivenRuleTemplate.class.getClassLoader();
-
+		System.out.println(classLoader.toString());
 		// Get the resource as an InputStream
-		InputStream templateStream = classLoader.getResourceAsStream("rules-template.drt");
+		InputStream templateStream = classLoader.getResourceAsStream("com/tetra/drools/rules-template.drt");
 
 		if (templateStream == null) {
 		    throw new IllegalArgumentException("DRL template file not found on classpath!");
