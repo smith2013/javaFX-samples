@@ -1,0 +1,87 @@
+package com.tetra.drools.rules
+
+import com.tetra.drools.model.Patient;
+import com.tetra.drools.model.TestResult;
+import com.tetra.drools.model.Diagnosis;
+
+// ======================= 1단계: 단일 검사 결과 평가 =======================
+
+rule "Evaluate Liver Function Test"
+    when
+        $p : Patient( age > 40 )
+        // "Liver Function Test" 결과 값이 100보다 크면 비정상(abnormal)으로 표시
+        $result : TestResult( testName == "Liver Function Test", value > 100, abnormal == false )
+    then
+        System.out.println("간 기능 검사 결과 이상: " + $result.getValue());
+        modify($result) {
+            setAbnormal(true)
+        }
+end
+
+rule "Evaluate Diabetes Test"
+    when
+        $p : Patient( age > 30 )
+        // "Diabetes Test" 결과 값이 126 이상이면 비정상
+        $result : TestResult( testName == "Diabetes Test", value >= 126, abnormal == false )
+    then
+        System.out.println("당뇨 검사 결과 이상: " + $result.getValue());
+        modify($result) {
+            setAbnormal(true)
+        }
+end
+
+rule "Evaluate Cancer Marker Test"
+    when
+        $result : TestResult( testName == "Cancer Marker Test", value > 150, abnormal == false )
+    then
+        System.out.println("암 검사 결과 이상: " + $result.getValue());
+        modify($result) {
+            setAbnormal(true)
+        }
+end
+
+// ======================= 2단계: 검사 간의 연관 관계 평가 =======================
+
+// 간 기능 이상과 암 검사 이상이 동시에 발견될 경우, 복합적인 경고를 추가
+rule "Correlate Liver and Cancer Tests"
+    when
+        TestResult( testName == "Liver Function Test", abnormal == true )
+        TestResult( testName == "Cancer Marker Test", abnormal == true )
+        // 아직 최종 진단이 내려지지 않은 경우에만 이 룰을 실행
+        Diagnosis( finalized == false )
+    then
+        System.out.println("간 기능 이상과 암 마커 이상이 동시에 발견되었습니다. 추가 정밀 검사가 필요합니다.");
+end
+
+
+// ======================= 3단계: 최종 진단 내리기 =======================
+
+// 당뇨 검사 결과가 비정상이면 '당뇨병 의심'으로 진단
+rule "Final Diagnosis - Diabetes"
+    when
+        TestResult( testName == "Diabetes Test", abnormal == true )
+        // 진단 객체를 패턴 매칭하고, 아직 최종 진단이 아닐 경우에만 실행
+        $diagnosis : Diagnosis( finalized == false )
+    then
+        System.out.println("최종 진단: 당뇨병 의심");
+        modify($diagnosis) {
+            setDisease("Diabetes Suspected"),
+            setRecommendation("정밀 혈당 검사 및 식단 관리 상담 필요"),
+            setFinalized(true)
+        }
+end
+
+// 복합적인 이상 소견이 보이면 '간 질환 및 종양 의심'으로 진단
+rule "Final Diagnosis - Liver/Cancer"
+    when
+        TestResult( testName == "Liver Function Test", abnormal == true )
+        TestResult( testName == "Cancer Marker Test", abnormal == true )
+        $diagnosis : Diagnosis( finalized == false )
+    then
+        System.out.println("최종 진단: 간 질환 및 종양 의심");
+        modify($diagnosis) {
+            setDisease("Liver Disease / Tumor Suspected"),
+            setRecommendation("전문가와 상담 및 정밀 CT/MRI 검사 필요"),
+            setFinalized(true)
+        }
+end

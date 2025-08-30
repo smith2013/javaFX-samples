@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kmodule xmlns="http://www.drools.org/xsd/kmodule">
+    <kbase name="ArithmeticKBase" packages="com.tetra.drools.rules" default="true">
+        <ksession name="ArithmeticKSession" default="true"/>
+    </kbase>
+    <kbase name="Calculation" packages="com.tetra.drools.rules" default="true">
+        <ksession name="ksession-rules" default="true"/>
+    </kbase>
+    <kbase name="FindWords" packages="com.tetra.drools.rules" default="true">
+        <ksession name="findwords-rules" default="true"/>
+    </kbase>
+     <kbase name="medical-rules" packages="com.tetra.drools.rules">
+        <ksession name="medical-session"/>
+    </kbase>
+     <kbase name="medical-rules2" packages="com.tetra.drools.rules.medical">
+        <ksession name="medical-session2"/>
+    </kbase>
+</kmodule>

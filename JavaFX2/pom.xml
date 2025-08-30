@@ -139,6 +139,11 @@
 		    <artifactId>drools-compiler</artifactId>
 		    <version>${drools.version}</version>
 		</dependency>
+		<dependency>
+		    <groupId>org.drools</groupId>
+		    <artifactId>drools-model-compiler</artifactId>
+		    <version>${drools.version}</version>
+		</dependency>
 		
 		<!-- https://mvnrepository.com/artifact/org.drools/drools-decisiontables -->
 		<dependency>
@@ -151,6 +156,18 @@
 		<dependency>
 		    <groupId>org.drools</groupId>
 		    <artifactId>drools-templates</artifactId>
+		    <version>${drools.version}</version>
+		</dependency>
+		
+		<dependency>
+		    <groupId>org.drools</groupId>
+		    <artifactId>drools-xml-support</artifactId>
+		    <version>${drools.version}</version> <!-- 사용 중인 Drools 버전과 일치시켜야 함 -->
+		</dependency>
+		
+		<dependency>
+		    <groupId>org.drools</groupId>
+		    <artifactId>drools-mvel</artifactId>
 		    <version>${drools.version}</version>
 		</dependency>
 	</dependencies>

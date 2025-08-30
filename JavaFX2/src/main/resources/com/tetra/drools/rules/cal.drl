@@ -1,0 +1,45 @@
+package com.tetra.drools.rules
+
+import com.tetra.drools.model.Calculation;
+
+// ANTLR4 파서를 사용하려면 시스템 속성을 설정해야 합니다.
+// 보통 애플리케이션 시작 시 JVM 옵션으로 -Ddrools.drl.antlr4.parser.enabled=true 를 추가합니다.
+// 룰 파일 자체에는 특별한 구문이 필요하지 않습니다.
+
+rule "Perform Complex Calculation"
+    when
+        // Calculation 객체가 Working Memory에 존재하는지 확인합니다.
+        // $c는 이 룰 내에서 Calculation 객체를 참조하는 변수입니다.
+        $c : Calculation()
+    then
+        // Drools의 'modify' 문을 사용하여 Calculation 객체의 result 필드를 업데이트합니다.
+        // 여기서 핵심은 'modify' 내에서 복잡한 수식을 직접 사용할 수 있다는 점입니다.
+        // 20 * 40 + ( 30 - 5 ) / 30
+       // double calculatedValue = 20 * 40 + ( 30 - 5 ) / 30;
+        
+        // MVEL(기본 표현식 언어)에서도 작동하지만, ANTLR4 파서는 더욱 복잡한 로직을 지원합니다.
+        // 여기서는 일반적인 자바 문법으로 계산식을 작성했습니다.
+        // MVEL 문법으로 작성할 수도 있습니다: $c.result = 20 * 40 + (30 - 5) / 30
+        
+        
+        // 삼각 함수, 로그 함수 등을 사용하여 연산합니다.
+        // 예를 들어, 20 * sin(40) + log(30-5) / 30
+        double a = 20.0;
+        double b = 40.0;
+        double c = 30.0;
+        double d = 5.0;
+        double e = 30.0;
+
+        // Math.sin()은 라디안 값을 받으므로, 각도(degree)를 라디안으로 변환해야 합니다.
+        double calculatedValue = a * Math.sin(Math.toRadians(b)) + Math.log(c - d) / e;
+        
+        modify($c) {
+            setResult(calculatedValue)
+        }
+        
+        // 또는 그냥 update()를 사용할 수도 있지만, modify()가 더 효율적입니다.
+        // $c.setResult(calculatedValue);
+        // update($c);
+        
+        System.out.println("계산이 완료되었습니다. 결과: " + $c.getResult());
+end

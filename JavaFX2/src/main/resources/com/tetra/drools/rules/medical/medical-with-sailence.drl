@@ -1,0 +1,89 @@
+package com.tetra.drools.rules.medical
+
+import com.tetra.drools.model.Patient;
+import com.tetra.drools.model.TestResult;
+import com.tetra.drools.model.Diagnosis;
+
+// ======================= Stage 1: Single Test Result Evaluation =======================
+// These rules are the lowest priority as they only mark a test result as abnormal.
+rule "Evaluate Liver Function Test"
+    salience 10 // A relatively low salience, but higher than the default 0.
+    when
+        $p : Patient( age > 40 )
+        $result : TestResult( testName == "Liver Function Test", value > 100, abnormal == false )
+    then
+        System.out.println("간 기능 검사 결과 이상: " + $result.getValue());
+        modify($result) {
+            setAbnormal(true)
+        }
+end
+
+rule "Evaluate Diabetes Test"
+    salience 10
+    when
+        $p : Patient( age > 30 )
+        $result : TestResult( testName == "Diabetes Test", value >= 126, abnormal == false )
+    then
+        System.out.println("당뇨 검사 결과 이상: " + $result.getValue());
+        modify($result) {
+            setAbnormal(true)
+        }
+end
+
+rule "Evaluate Cancer Marker Test"
+    salience 10
+    when
+        $result : TestResult( testName == "Cancer Marker Test", value > 150, abnormal == false )
+    then
+        System.out.println("암 검사 결과 이상: " + $result.getValue());
+        modify($result) {
+            setAbnormal(true)
+        }
+end
+
+// ======================= Stage 2: Evaluation of Inter-Test Correlations =======================
+// This rule has a higher salience than the single-test evaluation, as it requires
+// two abnormal results to be true.
+rule "Correlate Liver and Cancer Tests"
+    salience 20 // Higher priority than the single test evaluations.
+    when
+        TestResult( testName == "Liver Function Test", abnormal == true )
+        TestResult( testName == "Cancer Marker Test", abnormal == true )
+        Diagnosis( finalized == false )
+    then
+        System.out.println("간 기능 이상과 암 마커 이상이 동시에 발견되었습니다. 추가 정밀 검사가 필요합니다.");
+end
+
+
+// ======================= Stage 3: Final Diagnosis =======================
+// The most critical diagnoses should have the highest priority to be evaluated first.
+// The most severe diagnosis (Liver/Cancer) is given the highest salience.
+rule "Final Diagnosis - Liver/Cancer"
+    salience 50 // Highest priority, as it's a critical diagnosis.
+    when
+        TestResult( testName == "Liver Function Test", abnormal == true )
+        TestResult( testName == "Cancer Marker Test", abnormal == true )
+        $diagnosis : Diagnosis( finalized == false )
+    then
+        System.out.println("최종 진단: 간 질환 및 종양 의심");
+        modify($diagnosis) {
+            setDisease("Liver Disease / Tumor Suspected"),
+            setRecommendation("전문가와 상담 및 정밀 CT/MRI 검사 필요"),
+            setFinalized(true)
+        }
+end
+
+// This rule has a lower priority than the more severe diagnosis.
+rule "Final Diagnosis - Diabetes"
+    salience 40 // Lower priority than the liver/cancer diagnosis.
+    when
+        TestResult( testName == "Diabetes Test", abnormal == true )
+        $diagnosis : Diagnosis( finalized == false )
+    then
+        System.out.println("최종 진단: 당뇨병 의심");
+        modify($diagnosis) {
+            setDisease("Diabetes Suspected"),
+            setRecommendation("정밀 혈당 검사 및 식단 관리 상담 필요"),
+            setFinalized(true)
+        }
+end

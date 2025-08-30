@@ -1,0 +1,22 @@
+import com.tetra.drools.model.Sentence;
+import com.tetra.drools.model.Dictionary;
+
+// Rule 1: 특정 단어 목록에 포함된 단어를 찾습니다.
+rule "Find Specific Words"
+    when
+        $s : Sentence()
+        $d : Dictionary()
+        $word : String() from $d.getAllowedWords()
+        String(this == $word) from $s.getText().split("\\s+")
+    then
+        System.out.println("Rule 1: 문장 '" + $s.getText() + "' 에서 허용된 단어 '" + $word + "' 를 찾았습니다.");
+end
+
+// Rule 2: 정규식을 사용하여 특정 문장 구조를 찾습니다.
+rule "Match Sentence Structure"
+    when
+        // 패턴: "The"로 시작하고, 한 단어, "is", 한 단어로 구성된 문장
+        $s : Sentence( text matches "The\\s+\\w+\\s+is\\s+a\\s+\\w+." )
+    then
+        System.out.println("Rule 2: 문장 구조가 일치합니다: '" + $s.getText() + "'");
+end

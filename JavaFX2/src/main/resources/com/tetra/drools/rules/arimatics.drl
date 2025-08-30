@@ -1,0 +1,51 @@
+package com.tetra.drools.rules
+
+dialect "mvel"
+import com.tetra.drools.model.Operation;
+
+rule Addition
+when
+    $op : Operation( operator == "+" )
+then
+    $op.setResult($op.getA() + $op.getB());
+    System.out.println("[Drools] " + $op);
+end
+
+rule Subtraction
+when
+    $op : Operation( operator == "-" )
+then
+    $op.setResult($op.getA() - $op.getB());
+    System.out.println("[Drools] " + $op);
+end
+
+rule Multiplication
+when
+    $op : Operation( operator == "*" )
+then
+    $op.setResult($op.getA() * $op.getB());
+    System.out.println("[Drools] " + $op);
+end
+
+rule Division
+when
+    $op : Operation( operator == "/" && getB() != 0 )
+then
+    $op.setResult($op.getA() / $op.getB());
+    System.out.println("[Drools] " + $op);
+end
+
+rule DivisionByZero
+when
+    $op : Operation( operator == "/" && getB() == 0 )
+then
+    System.out.println("[Drools] Error: divide by zero (" + $op.getA() + " / 0 )");
+end
+
+rule UnknownOperator
+when
+    $op : Operation( !(operator == "+" || operator == "-" || operator == "*" || operator == "/") )
+then
+    System.out.println("[Drools] Error: unknown operator '" + $op.getOperator()
+        + "' for values " + $op.getA() + " and " + $op.getB());
+end
