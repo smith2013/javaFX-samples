@@ -1,4 +1,4 @@
-package com.tetra.test.samples;
+package com.tetra.comm.test.samples;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,8 +16,7 @@ public class TestLombok {
     private  String name;
 
     public static void main(String[] args) {
-        TestLombok test = new TestLombok();
-        test.setName("Lombok Test");
+    	TestLombok test = new TestLombok("Lombok Test");
         System.out.println(test.getName());
     }
 }

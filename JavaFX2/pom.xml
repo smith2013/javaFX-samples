@@ -19,7 +19,7 @@
      <org.json.version>20250517</org.json.version>
      <testfx.version>4.0.18</testfx.version>
      <drools.version>10.1.0</drools.version>
-     <hl7.version>2.5</hl7.version>
+     <hl7.version>2.6.0</hl7.version>
      <jackson.version>2.20.0</jackson.version>
      <jackson.annotation.version>2.20</jackson.annotation.version>
      <poi.version>5.4.1</poi.version>
@@ -180,12 +180,21 @@
 		    <groupId>ca.uhn.hapi</groupId>
 		    <artifactId>hapi-base</artifactId>
 		    <version>${hl7.version}</version>
+		    
 		</dependency>
 		<!-- https://mvnrepository.com/artifact/ca.uhn.hapi/hapi-structures-v25 -->
 		<dependency>
 		    <groupId>ca.uhn.hapi</groupId>
 		    <artifactId>hapi-structures-v25</artifactId>
 		    <version>${hl7.version}</version>
+		    <exclusions>
+		        <exclusion>
+		            <groupId>ca.uhn.hapi</groupId>
+		            <artifactId>hapi-base</artifactId>
+		        </exclusion>
+   			 </exclusions>
+		  
+		 
 		</dependency>
 		
 		<!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
@@ -248,7 +257,12 @@
 		    <version>${drools.version}</version>
 		</dependency>
 		
-		
+		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-collections4 -->
+		<dependency>
+		    <groupId>org.apache.commons</groupId>
+		    <artifactId>commons-collections4</artifactId>
+		    <version>4.5.0</version>
+		</dependency>
 	</dependencies>
   <build>
     <resources>
