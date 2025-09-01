@@ -7,16 +7,14 @@ module JavaFX2 {
 	requires org.mybatis;
 	requires org.kie.api;
 	requires org.drools.templates;
-	requires hapi.base;
 	requires com.fasterxml.jackson.databind;
-	requires hapi.structures.v25;
 	requires org.apache.poi.poi;
 	requires org.apache.poi.ooxml;
 	requires org.drools.ruleunits.api;
 	requires ch.qos.logback.core;
 	requires lombok;
-	
-	
+	requires hapi.structures.v25;
+	requires hapi.base;
 	
 	opens com.tetra.application to javafx.graphics,javafx.fxml;
 	opens com.tetra.uicontrols to  javafx.graphics,javafx.fxml;
@@ -24,7 +22,5 @@ module JavaFX2 {
 	
 	opens com.tetra.common.model to org.mybatis;
 	opens com.tetra.drools.model ;
-	
-	
-	
-}
+
+	}
