@@ -28,8 +28,14 @@ public class DataDrivenRuleTemplate {
 		ClassLoader classLoader = DataDrivenRuleTemplate.class.getClassLoader();
 		System.out.println(classLoader.toString());
 		// Get the resource as an InputStream
-		InputStream templateStream = classLoader.getResourceAsStream("com/tetra/drools/rules-template.drt");
-
+//		InputStream templateStream = DataDrivenRuleTemplate.class.getResourceAsStream("com/tetra/drools/rules/rules-template.drt");
+		InputStream templateStream=null;
+		try {
+		    String filePath = "src/main/resources/com/tetra/drools/rules/rules-template.drt";
+		    templateStream = new FileInputStream(filePath);
+		} catch (FileNotFoundException e) {
+		    e.printStackTrace();
+		}
 		if (templateStream == null) {
 		    throw new IllegalArgumentException("DRL template file not found on classpath!");
 		}
@@ -39,7 +45,7 @@ public class DataDrivenRuleTemplate {
 		// 동적으로 생성된 DRL 문자열을 KieSession에 로드
 		KieServices ks = KieServices.Factory.get();
 		KieFileSystem kfs = ks.newKieFileSystem();
-		kfs.write("src/main/resources/com/tetra/drools/rules/rules.drl", ks.getResources().newByteArrayResource(drl.getBytes()));
+		kfs.write("com/tetra/drools/rules/rules.drl", ks.getResources().newByteArrayResource(drl.getBytes()));
 		
 		KieBuilder kb = ks.newKieBuilder(kfs).buildAll();
 		KieContainer kc = ks.newKieContainer(ks.getRepository().getDefaultReleaseId());

@@ -1,0 +1,21 @@
+// rules-template.drt
+
+import com.tetra.drools.model.Calculation;
+
+template header
+rule_name,id,expression
+
+
+template "Calculation Rule"
+
+    rule "Perform calculation for @{rule_name}"
+    when
+        $c : Calculation( id == "@{id}" )
+    then
+        double calculatedValue = @{expression};
+        modify($c) {
+            setResult(calculatedValue)
+        }
+        System.out.println("Rule @{row.rule_name} executed. Result: " + $c.getResult());
+    end
+end template
