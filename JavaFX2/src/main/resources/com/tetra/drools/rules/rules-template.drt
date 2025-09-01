@@ -8,11 +8,11 @@ rule_name,id,expression
 
 template "Calculation Rule"
 
-    rule "Perform calculation for @{rule_name}"
+    rule "Perform calculation for @{row.rule_name}"
     when
-        $c : Calculation( id == "@{id}" )
+        $c : Calculation( id == "@{row.id}" )
     then
-        double calculatedValue = @{expression};
+        double calculatedValue = @{row.expression};
         modify($c) {
             setResult(calculatedValue)
         }

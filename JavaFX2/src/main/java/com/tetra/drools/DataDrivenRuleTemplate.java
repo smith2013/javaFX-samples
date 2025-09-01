@@ -28,11 +28,11 @@ public class DataDrivenRuleTemplate {
 		ClassLoader classLoader = DataDrivenRuleTemplate.class.getClassLoader();
 		System.out.println(classLoader.toString());
 		// Get the resource as an InputStream
-//		InputStream templateStream = DataDrivenRuleTemplate.class.getResourceAsStream("com/tetra/drools/rules/rules-template.drt");
-		InputStream templateStream=null;
+//		InputStream templateStream = classLoader.getResourceAsStream("com/tetra/drools/rules/rules-template.drt");
+		InputStream templateStream = null;
 		try {
 		    String filePath = "src/main/resources/com/tetra/drools/rules/rules-template.drt";
-		    templateStream = new FileInputStream(filePath);
+		     templateStream = new FileInputStream(filePath);
 		} catch (FileNotFoundException e) {
 		    e.printStackTrace();
 		}
